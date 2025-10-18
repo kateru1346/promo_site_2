@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crete Round', serif;
+    color: #2c3e50;
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.container {
+    width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+    
+    
+}
+
+/* Шапка */
+
+
+.logo {
+    margin-top: 63px;
+    float: left;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 40px;
+    
+    
+}
+
+.nav {
+    float: right;
+    
+}
+
+.nav-link {
+    margin-top: 63px;
+    float: left;
+    text-decoration: none;
+    color: #060c31;
+    font-size: 13px;
+    padding: 12px 16px;
+    font-family: "Lato";
+    font-weight: 700;
+}
+
+.nav-link:hover {
+    color: #2c3e50;
+}
+
+.login {
+    margin-left: 30px;
+}
+
+.btn-create {
+    
+    background: transparent;
+    border: 2px solid #ffb0b1;
+    color: #e74c3c;
+    border-radius: 23px;
+    font-weight: bold;
+}
+
+.btn-create:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Основной контент */
+.main {
+    padding: 80px 0;
+}
+
+.text-block {
+    float: left;
+    width: 50%;
+    padding-right: 40px;
+}
+
+.image-block {
+    float: right;
+    width: 50%;
+    text-align: right;
+}
+
+.main-title {
+    font-weight: bold;
+    margin-bottom: 20px;
+
+    font-size: 58px;
+    line-height: 64px;
+    color: #060c31;
+    font-weight: 400;
+    font-family: "Crete Round";
+}
+
+.description {
+    margin-bottom: 30px;
+    max-width: 420px;
+
+
+    font-size: 15px;
+    line-height: 28px;
+    color: #060c31;
+    font-weight: 400;
+    font-family: "Lato";
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+    float: left;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-right: 15px;
+
+
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 700;
+    font-family: "Lato";
+
+    
+}
+
+.btn-primary {
+    color: white;
+    border: none;
+    width: 152px;
+    height: 50px;
+    border-radius: 25px;
+    background-color: #233fe2;
+    
+    
+
+    
+}
+
+.btn-primary:hover {
+    background-color: #044a78;
+}
+
+.btn-secondary {
+    width: 165px;
+    height: 50px;
+    
+    border-radius: 25px;
+    background-color: #ffb0b1;
+
+    border: 2px solid #ffb0b1;
+}
+
+.btn-secondary:hover {
+    background-color: #fd6b77;
+    color: white;
+}
+
+.image-block img {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+}
+
+/* Футер */
+.footer {
+    padding: 60px 0;
+    border-top: 1px solid #eee;
+    text-align: center;
+    min-height: 60px;
+}
+
+.logos img {
+   float: left;
+    height: 30px;
+    opacity: 0.7;
+    margin: 0 25px;
+    transition: opacity 0.3s;
+}
+
+.logos img:hover {
+    opacity: 1;
+}
+
+/* .text-block,
+.image-block {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+body.loaded .text-block,
+body.loaded .image-block {
+    opacity: 1;
+    transform: translateY(0);
+} */
+
+
+
+
+header,
+main,
+.footer,
+.text-block,
+.image-block,
+.buttons {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Шапка появляется первой — без задержки */
+body.loaded header {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Основной контент — с небольшой задержкой */
+body.loaded main {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+body.loaded .text-block {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+body.loaded .image-block {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+body.loaded .buttons {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+
+/* Футер — последним */
+body.loaded .footer {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.7s;
+}
